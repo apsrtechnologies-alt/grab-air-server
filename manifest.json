@@ -1,0 +1,17 @@
+{
+  "name": "GrabAir Spatial Drop",
+  "short_name": "GrabAir",
+  "description": "Spatial air drop photos and files using camera gestures",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3898/3898082.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
