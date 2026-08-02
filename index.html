@@ -71,6 +71,13 @@
     const canvasCtx = canvasElement.getContext('2d');
     const statusDiv = document.getElementById('status');
 
+    // Request notification permission on startup (for Desktop Receiver)
+    if (!isMobile && "Notification" in window) {
+      if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+        Notification.requestPermission();
+      }
+    }
+
     if (!isMobile) {
       // Hide camera card completely on Laptop to prevent camera crashes
       document.getElementById('senderCard').style.display = 'none';
@@ -94,10 +101,22 @@
         socket.on('receive-payload', (data) => {
           document.getElementById('received-img').src = data.image;
           statusDiv.innerText = "🎉 Received incoming file/image!";
+
+          // Trigger Native System Notification (WhatsApp style)
+          showDesktopNotification();
         });
       } else {
         socket.emit('join-room', room);
         statusDiv.innerText = `Joined Room: ${room}`;
+      }
+    }
+
+    function showDesktopNotification() {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("🖐️ GrabAir Spatial Drop", {
+          body: "New image received from your phone!",
+          icon: "https://cdn-icons-png.flaticon.com/512/3898/3898082.png"
+        });
       }
     }
 
